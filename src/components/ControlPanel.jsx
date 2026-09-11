@@ -1,6 +1,27 @@
 import { Zap, Shield, MapPin, AlertOctagon, Network } from 'lucide-react';
 import { locales } from '../data/locales';
 
+const networks = [
+  {
+    id: 'yamanote',
+    name: 'Tokyo Yamanote Line',
+    nameLocal: '山手線',
+    operator: 'JR East',
+    icon: '🇯🇵',
+    color: '#9ACD32',
+    stats: '34.5 km loop · 30 stations',
+  },
+  {
+    id: 'mumbai-western',
+    name: 'Mumbai Suburban',
+    nameLocal: 'पश्चिम रेलवे',
+    operator: 'Western Railway',
+    icon: '🇮🇳',
+    color: '#0078BE',
+    stats: '60 km linear · 15 stations',
+  },
+];
+
 /**
  * ControlPanel — Column 1 (Left Side)
  *
@@ -31,27 +52,6 @@ export default function ControlPanel({
   const interventionReady = isChaos;
   const interventionDisabled = !isChaos;
 
-  const networks = [
-    {
-      id: 'yamanote',
-      name: 'Tokyo Yamanote Line',
-      nameLocal: '山手線',
-      operator: 'JR East',
-      icon: '🇯🇵',
-      color: '#9ACD32',
-      stats: '34.5 km loop · 30 stations',
-    },
-    {
-      id: 'mumbai-western',
-      name: 'Mumbai Suburban',
-      nameLocal: 'पश्चिम रेलवे',
-      operator: 'Western Railway',
-      icon: '🇮🇳',
-      color: '#0078BE',
-      stats: '60 km linear · 15 stations',
-    },
-  ];
-
   return (
     <div className="flex flex-col gap-4 h-full" id="control-panel">
       {/* ── Network Selector ─────────────── */}
@@ -69,6 +69,7 @@ export default function ControlPanel({
               key={net.id}
               onClick={() => isIdle && onNetworkChange(net.id)}
               disabled={!isIdle}
+              aria-pressed={selectedNetwork === net.id}
               className={`network-radio text-left w-full ${selectedNetwork === net.id ? 'selected' : ''} ${!isIdle ? 'opacity-50 cursor-not-allowed' : ''}`}
               id={`network-select-${net.id}`}
             >

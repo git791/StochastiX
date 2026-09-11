@@ -40,6 +40,7 @@ export default function Header({ systemState, stability, congestionLabel, delayP
           {/* Language Toggle */}
           <button
             onClick={() => setLang(lang === 'en' ? 'ja' : 'en')}
+            aria-label="Toggle language between English and Japanese"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/40 border border-sakura-200 hover:bg-white/60 transition-colors text-cherry-800"
           >
             <Globe className="w-3.5 h-3.5" />
@@ -130,7 +131,7 @@ export default function Header({ systemState, stability, congestionLabel, delayP
           <div className="flex items-baseline gap-1">
             <span
               className={`text-3xl font-black tabular-nums ${isHealed ? 'text-moss-600' : 'text-plum-800'}`}
-              style={{ fontFamily: "'Inter', monospace" }}
+              style={{ fontFamily: "'JetBrains Mono', monospace" }}
             >
               {delayPrevented > 0 ? '+' : ''}{delayPrevented.toFixed(1)}
             </span>
