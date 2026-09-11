@@ -106,3 +106,8 @@ Here are the transport and systems engineering concepts modeled in StochastiX:
 | **Consist** | The technical name for the group of railcars coupled together to form a single operational train. | Represents the actual train units moving on the SVG map. |
 | **Headway** | The time gap between two consecutive trains running in the same direction. | The simulation maintains short headways (~2.5 minutes) which is why delays propagate so quickly. |
 | **Yield Valve (Pricing)** | Fares serving as a "valve"—choking off flow to overloaded hubs by rising, and pulling flow to bypass corridors by dropping. | Raising ticket fares at overloaded hubs (+15%) and lowering them on alternate bypasses (-40%) pulls passenger demand away from bottlenecks. |
+
+## Team
+- Mohammed Ayaan Adil Ahmed
+- BiBi Sufiya Shariff
+
