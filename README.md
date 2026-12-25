@@ -1,13 +1,13 @@
-# StochastiX 🌸 — Resilient Rail Simulation Engine
+# StochastiX 🌸: Rail Disruption & Recovery Demo
 
 > **Watch a signal failure ripple through Tokyo or Mumbai rail, then recover it.**
 
 **[Live Demo (GitHub Pages)](https://git791.github.io/StochastiX/)**
 
 > [!NOTE]
-> **Scripted Simulation:** StochastiX is a scripted, front-end simulation with preset stability, delay, and pricing figures designed to demonstrate cascading transit disruptions and recovery protocols—not a live backend ML model or real-time transit feed.
+> **Scripted Simulation:** StochastiX is a scripted front-end simulation with preset stability, delay, and pricing numbers. It is a visual demo to show how delays spread and recover, not a live machine learning model or real-time transit feed.
 
-![StochastiX Normal → Chaos → Recovered Demo](docs/demo-flow.gif)
+![StochastiX Normal to Chaos to Recovered Demo](docs/demo-flow.gif)
 
 <details>
 <summary>Static Dashboard Screenshot (Normal State)</summary>
@@ -16,117 +16,89 @@
 
 </details>
 
-StochastiX is an interactive transit infrastructure dashboard set against a Cherry Blossom (Sakura) visual theme. It demonstrates how transit networks respond to and recover from systemic disruption.
-
-The simulation models two major world rail networks (displaying selected key stations on the SVG topology map for visual clarity):
-1. **Tokyo Yamanote Line (JR East)**: A 30-station circular loop (12 key stations shown on map).
-2. **Mumbai Suburban Railway (Western Line)**: A 15-station linear corridor (11 key stations shown on map).
+StochastiX is an interactive rail dashboard with a Cherry Blossom (Sakura) theme. It shows two busy commuter rail networks, displaying selected key stations on the map so the layout stays clean:
+1. **Tokyo Yamanote Line (JR East)**: A 30-station loop (12 key stations shown on the map).
+2. **Mumbai Suburban Railway (Western Line)**: A 15-station line (11 key stations shown on the map).
 
 ---
 
-## 🚀 How to Get Started (For Beginners)
+## 🚀 How to Get Started
 
-### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) (**v20.19+ or v22.12+**) installed on your computer.
+### Requirements
+Make sure [Node.js](https://nodejs.org/) (**v20.19+ or v22.12+**) is installed on your computer.
 
-### Step 1: Install Dependencies
-Open your terminal inside the project folder (`StochastiX`) and run:
+### Step 1: Install Packages
+Open a terminal in the `StochastiX` folder and run:
 ```bash
 npm install
 ```
-This will download and install the required libraries, including React, Vite, Tailwind CSS, and Lucide React icons.
 
-### Step 2: Start the Development Server
-Run the local dev server with:
+### Step 2: Start the Local Server
+Run:
 ```bash
 npm run dev
 ```
-Once started, you will see a message in the terminal:
-```
-  ➜  Local:   http://localhost:5173/
-```
-Open your web browser and navigate to `http://localhost:5173/` to view the running dashboard!
+Open the local URL printed in the terminal (usually `http://localhost:5173/StochastiX/`) in your browser.
 
 ### Step 3: Build for Production (Optional)
-If you want to package the app for web deployment:
+To create static files for hosting:
 ```bash
 npm run build
 ```
-This compiles the code into optimized, static HTML/JS/CSS files inside the `dist/` folder.
+This outputs the site into the `dist/` folder.
 
 ---
 
 ## 🎮 How to Use the Dashboard
 
-1. **Select a Network**: Use the **Network Selector** in the left panel to toggle between the **Tokyo Yamanote Line** and the **Mumbai Suburban Railway**. The map, station lists, passenger numbers, and line stats will update instantly.
-2. **Observe Ambient Operations (Idle State)**: You will see trains represented as pulsing dots moving along the tracks. The system log feed will tick with routine operational updates (such as sensor mesh diagnostics, energy regeneration data, and safety checks).
-3. **Inject Systemic Chaos**: Click the red **"Inject Systemic Chaos"** button. This simulates a critical signaling failure at a hub junction:
-   - The affected junction station will blink red with a `⚠ SIGNAL FAILURE` warning.
-   - Rail lines connecting to it will turn warning-orange, representing propagating delay backpressure.
-   - System Stability will drop from **98.4%** to **41.2%**, and the congestion badge will blink **CRITICAL CASCADE**.
-   - Surge pricing (+15%) activates on the **congested route** to discourage additional passenger load.
-   - Rapid-fire error and warning logs will flood the system feed.
-4. **Trigger Recovery**: The **Intervention Protocol** card in the left column will activate and pulse with a gold border. Click the gold **"Execute Hybrid Intervention"** button:
-   - The system initiates recovery procedures.
-   - Upstream train consists are diverted to the dashed bypass route.
-   - The ticket pricing on the bypass route drops by **-40%** to incentivize passengers to shift away from the bottleneck.
-   - Redundant systems are activated, and security gates control platform flow.
-   - Watch the Stability meter climb back up to **94.7%**, and observe the tracks glow green as the network recovers.
+1. **Pick a Network**: Use the **Network Selector** on the left to switch between **Tokyo Yamanote Line** and **Mumbai Suburban**.
+2. **Watch Normal Operations**: Trains move along the tracks while the log feed shows routine system checks.
+3. **Trigger a Disruption**: Click the red **"Inject Systemic Chaos"** button to simulate a signal failure at a major hub:
+   - The affected hub flashes red with a `SIGNAL FAILURE` alert.
+   - Connected tracks turn orange as delays spread.
+   - System Stability drops from **98.4%** to **41.2%**, and Congestion switches to **CRITICAL CASCADE**.
+   - Ticket pricing on the **congested route** rises by **+15%** to discourage extra riders.
+   - Error and warning messages appear in the live log feed.
+4. **Recover the Network**: Click the gold **"Execute Hybrid Intervention"** button:
+   - Trains are rerouted onto the dashed bypass line.
+   - Ticket pricing on the **bypass route** drops by **-40%** to encourage riders to take the alternate path.
+   - Backup signal controllers take over and platform crowding eases.
+   - Stability climbs back to **94.7%** and tracks glow green. After 12 seconds, the demo resets to normal.
 
 ---
 
-## 🏗️ Technical Architecture
+## 🏗️ How It Is Built
 
-StochastiX is built as a single-page application (SPA) using **Vite**, **React**, and **Tailwind CSS**. It is structured to decouple UI presentation from the simulation logic:
+StochastiX is a single-page React app built with **Vite** and **Tailwind CSS**:
 
-```mermaid
-graph TD
-    App[App.jsx: Core State Machine & Simulation Clock]
-    TrainData[trainData.js: Static Network Specs & Log Templates]
-    Header[Header.jsx: Stability & Delay KPIs]
-    ControlPanel[ControlPanel.jsx: Network selector, Chaos & Recovery actions]
-    NetworkGraph[NetworkGraph.jsx: SVG Map, animated trains, bypass tracks]
-    ResultsPanel[ResultsPanel.jsx: Monospace log feed, yield valve, metrics]
-    PetalAnimation[PetalAnimation.jsx: Sakura CSS falling animation]
-
-    TrainData -->|Reads Config| App
-    App -->|Triggers & State| Header
-    App -->|Interactive Actions| ControlPanel
-    App -->|Visual State| NetworkGraph
-    App -->|Active Telemetry| ResultsPanel
-    App -->|Ambient Overlay| PetalAnimation
-```
-
-### Component Breakdown
-- **`src/data/trainData.js`**: Contains realistic station lists, coordinates, line descriptions, and templates for log messages (nominal, chaos, healing).
-- **`src/App.jsx`**: Coordinates the state machine. It manages timers for ambient logs and transition delays, handles user click triggers, and animates the recovery rate. It also locks the viewport height so that panels scroll internally.
-- **`src/components/Header.jsx`**: Displays overall network stats, stability bar, and prevented delay metrics.
-- **`src/components/ControlPanel.jsx`**: Houses controls for swapping networks, initiating a crash (chaos), and triggering recovery (intervention).
-- **`src/components/NetworkGraph.jsx`**: Draws the stylized rail line using SVG. It updates tracks and stations dynamically using colors, flashes, and moving train indicators based on the current state.
-- **`src/components/ResultsPanel.jsx`**: Shows the monospace terminal logger, a dynamic ticket price visualizer (Yield Valve), and real-time passenger throughput stats.
-- **`src/components/PetalAnimation.jsx`**: Injects 18 randomized cherry blossom HTML elements that drift down the screen using pure CSS keyframes.
+- **`src/data/trainData.js`**: Holds station data, SVG map positions, and scripted log messages for both networks.
+- **`src/App.jsx`**: Runs the demo state machine (`idle` -> `chaos` -> `healing` -> `healed`) and timers.
+- **`src/components/Header.jsx`**: Shows the title, language toggle (EN/JP), active network, and top three KPI cards.
+- **`src/components/ControlPanel.jsx`**: Holds the network selector, chaos button, recovery button, and engine status.
+- **`src/components/NetworkGraph.jsx`**: Draws the SVG rail map, moving trains, bypass path, and failure/recovery overlays.
+- **`src/components/ResultsPanel.jsx`**: Shows the scrolling log feed, dynamic pricing card, and throughput metrics.
+- **`src/components/PetalAnimation.jsx`**: Renders falling cherry blossom petals using CSS animations.
 
 ---
 
-## 📖 Glossary of Technical Terms
+## 📖 Quick Glossary
 
-Here are the transport and systems engineering concepts modeled in StochastiX:
-
-| Term | Simplified Explanation | Role in the App |
+| Term | Simple Meaning | Role in the App |
 | :--- | :--- | :--- |
-| **Stochastic Delay** | Delay that is random and unpredictable (from "stochastic," meaning random variable). It is caused by chaotic real-world inputs (like door-blocking passengers or sudden weather shifts). | The app's core model predicts how these random delays propagate down a queue of stations rather than assuming a perfect schedule. |
-| **ATO (Automatic Train Operation)** | An automated train control system that manages train acceleration, speed regulation, and stopping at platforms. | Simulated as the core software layer operating the virtual train fleets. |
-| **ATS-P (Automatic Train Stop - Pattern)** | A safety warning system that monitors train speeds relative to signals. If a train goes too fast, ATS-P automatically applies brakes in a pre-calculated pattern. | During chaos, ATS-P is triggered to restrict the speeds of delayed trains to a safe speed of 15 km/h. |
-| **GTFS-RT (General Transit Feed Specification - Real Time)** | The international data standard used by transit agencies (like Tokyo Metro or Transport for London) to publish live train locations and delays. | The logs show telemetry synchronizing with live simulated GTFS feeds. |
-| **Interlocking** | A safety system that locks track switches and signals. It prevents trains from ever being routed onto paths that cross another train's path. | A simulated interlocking relay fail is the root cause of the chaos cascade. |
-| **Consist** | The technical name for the group of railcars coupled together to form a single operational train. | Represents the actual train units moving on the SVG map. |
-| **Headway** | The time gap between two consecutive trains running in the same direction. | The simulation maintains short headways (~2.5 minutes) which is why delays propagate so quickly. |
-| **Yield Valve (Pricing)** | Fares serving as a "valve"—choking off flow to overloaded hubs by rising, and pulling flow to bypass corridors by dropping. | Raising ticket fares at overloaded hubs (+15%) and lowering them on alternate bypasses (-40%) pulls passenger demand away from bottlenecks. |
+| **Stochastic Delay** | Random, unpredictable delays caused by real-world events like crowded doors or weather. | Scripted numbers show how a single failure causes delays to snowball. |
+| **ATO (Automatic Train Operation)** | Software that helps control train speed and station stops. | Shown in the status panel and routine logs as the simulated control layer. |
+| **ATS-P / ATP** | Safety systems that cap train speed if a signal is blocked. | Caps simulated train speed to 15 km/h during chaos. |
+| **GTFS-RT** | A standard format transit agencies use to share live train locations. | Referenced in the logs to simulate live feed sync and desync. |
+| **Interlocking** | Safety equipment that locks track switches so trains cannot cross paths. | A simulated interlocking failure triggers the chaos scenario. |
+| **Consist** | A coupled group of train cars running together as one train. | Shown as moving dots along the track. |
+| **Headway** | The time gap between two trains on the same line. | Short headways (2.5 to 3.5 min) mean one delay quickly affects trains behind it. |
+| **Yield Valve (Pricing)** | Using fare changes to steer riders away from crowded lines. | Charges **+15%** on the congested route during chaos, then offers **-40%** on the bypass route during recovery. |
+
+---
 
 ## Team
 - Mohammed Ayaan Adil Ahmed
 - BiBi Sufiya Shariff
 
 ## License
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
-
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
