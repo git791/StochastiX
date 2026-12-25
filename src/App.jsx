@@ -4,7 +4,7 @@ import Header from './components/Header';
 import ControlPanel from './components/ControlPanel';
 import NetworkGraph from './components/NetworkGraph';
 import ResultsPanel from './components/ResultsPanel';
-import { LOG_TEMPLATES, getNetworkDisplayName } from './data/trainData';
+import { NETWORK_CHAOS_STATIONS, getLogTemplates, getNetworkById, getNetworkDisplayName } from './data/trainData';
 import { locales } from './data/locales';
 
 /**
@@ -28,9 +28,14 @@ export default function App() {
   const [logs, setLogs] = useState([]);
   const [lang, setLang] = useState('en');
 
-  // Refs for interval cleanup
+  // Refs for interval cleanup & latest network selection
   const idleLogInterval = useRef(null);
   const chaosLogInterval = useRef(null);
+  const selectedNetworkRef = useRef(selectedNetwork);
+
+  useEffect(() => {
+    selectedNetworkRef.current = selectedNetwork;
+  }, [selectedNetwork]);
 
   // ── Timestamp Helper ────────────────────
   const getTimestamp = () => {
@@ -62,11 +67,11 @@ export default function App() {
   }, []);
 
   const addRandomIdleLog = useCallback(() => {
-    const len = LOG_TEMPLATES.en.idle.length;
-    const idx = Math.floor(Math.random() * len);
-    const tmplEn = LOG_TEMPLATES.en.idle[idx];
-    const tmplJa = LOG_TEMPLATES.ja.idle[idx];
-    addLog(tmplEn.type, { en: tmplEn.msg, ja: tmplJa.msg });
+    const netId = selectedNetworkRef.current;
+    const idleEn = getLogTemplates(netId, 'en').idle;
+    const idleJa = getLogTemplates(netId, 'ja').idle;
+    const idx = Math.floor(Math.random() * idleEn.length);
+    addLog(idleEn[idx].type, { en: idleEn[idx].msg, ja: idleJa[idx].msg });
   }, [addLog]);
 
   // ── Initialize with boot sequence ──────
@@ -155,14 +160,15 @@ export default function App() {
     setPricingPct(15);
 
     // Inject chaos logs in rapid succession
-    const chaosLogsEn = LOG_TEMPLATES.en.chaos;
-    const chaosLogsJa = LOG_TEMPLATES.ja.chaos;
+    const chaosLogsEn = getLogTemplates(selectedNetwork, 'en').chaos;
+    const chaosLogsJa = getLogTemplates(selectedNetwork, 'ja').chaos;
     chaosLogsEn.forEach((tmplEn, i) => {
       const tmplJa = chaosLogsJa[i];
       setTimeout(() => addLog(tmplEn.type, { en: tmplEn.msg, ja: tmplJa.msg }), i * 350);
     });
 
     // Continue with periodic chaos warnings
+    const chaosStations = NETWORK_CHAOS_STATIONS[selectedNetwork] || NETWORK_CHAOS_STATIONS.yamanote;
     chaosLogInterval.current = setInterval(() => {
       const coin = Math.random();
       if (coin < 0.33) {
@@ -172,13 +178,7 @@ export default function App() {
           ja: `混雑バックプレッシャー: 列車遅延累計 ${val} 分`
         });
       } else if (coin < 0.66) {
-        const stations = [
-          { en: 'Shinagawa P2', ja: '品川 2番線' },
-          { en: 'Shibuya P4', ja: '渋谷 4番線' },
-          { en: 'Shinjuku P3', ja: '新宿 3番線' },
-          { en: 'Tokyo P1', ja: '東京 1番線' }
-        ];
-        const station = stations[Math.floor(Math.random() * stations.length)];
+        const station = chaosStations[Math.floor(Math.random() * chaosStations.length)];
         const cap = (120 + Math.random() * 40).toFixed(0);
         addLog('error', {
           en: `Platform density ALERT — ${station.en} at ${cap}% capacity`,
@@ -193,7 +193,7 @@ export default function App() {
         });
       }
     }, 2500);
-  }, [systemState, addLog]);
+  }, [systemState, selectedNetwork, addLog]);
 
   // ── Intervention Handler ────────────────
   const handleExecuteIntervention = useCallback(() => {
@@ -213,8 +213,9 @@ export default function App() {
     });
 
     // Phase 2: Gradual recovery over 3 seconds
-    const healingLogsEn = LOG_TEMPLATES.en.healing;
-    const healingLogsJa = LOG_TEMPLATES.ja.healing;
+    const healingLogsEn = getLogTemplates(selectedNetwork, 'en').healing;
+    const healingLogsJa = getLogTemplates(selectedNetwork, 'ja').healing;
+    const nodeCount = getNetworkById(selectedNetwork).line.stations.length;
     healingLogsEn.forEach((tmplEn, i) => {
       const tmplJa = healingLogsJa[i];
       setTimeout(() => addLog(tmplEn.type, { en: tmplEn.msg, ja: tmplJa.msg }), (i + 1) * 400);
@@ -242,8 +243,8 @@ export default function App() {
 
       addLog('success', '═══════════════════════════════════════');
       addLog('success', {
-        en: 'FULL RECOVERY ACHIEVED — All 30 nodes nominal',
-        ja: '完全回復達成 — 全30ノードが正常値に戻りました'
+        en: `FULL RECOVERY ACHIEVED — All ${nodeCount} nodes nominal`,
+        ja: `完全回復達成 — 全${nodeCount}ノードが正常値に戻りました`
       });
       addLog('success', {
         en: 'Cascading delay prevented: +14.5 min system-wide',
@@ -261,7 +262,7 @@ export default function App() {
     setTimeout(() => {
       // The user can switch networks or re-inject chaos after a cooldown
     }, healingLogsEn.length * 400 + 4000);
-  }, [systemState, addLog, addRandomIdleLog]);
+  }, [systemState, selectedNetwork, addLog, addRandomIdleLog]);
 
   // ── Network Change Handler ──────────────
   const handleNetworkChange = useCallback((networkId) => {
@@ -329,12 +330,13 @@ export default function App() {
             congestionLabel={congestionLabel}
             delayPrevented={delayPrevented}
             networkName={getNetworkDisplayName(selectedNetwork, lang)}
+            nodeCount={selectedNetwork === 'mumbai-western' ? 15 : 30}
             lang={lang}
             setLang={setLang}
           />
 
           {/* ── 3-Column Layout ─────────── */}
-          <div className="grid grid-cols-[280px_1fr_300px] gap-4 flex-1 min-h-0">
+          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr_300px] gap-4 flex-1 min-h-0">
             {/* Column 1: Controls */}
             <ControlPanel
               selectedNetwork={selectedNetwork}

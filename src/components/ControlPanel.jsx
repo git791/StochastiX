@@ -51,6 +51,8 @@ export default function ControlPanel({
   const isHealing = systemState === 'healing';
   const interventionReady = isChaos;
   const interventionDisabled = !isChaos;
+  const totalNodes = selectedNetwork === 'mumbai-western' ? 15 : 30;
+  const degradedNodes = selectedNetwork === 'mumbai-western' ? 12 : 24;
 
   return (
     <div className="flex flex-col gap-4 h-full" id="control-panel">
@@ -174,7 +176,7 @@ export default function ControlPanel({
             { label: t.engineVersion, value: 'v3.4.1' },
             { label: t.model, value: t.stochasticDelayPred },
             { label: t.atoKernel, value: `v8.2.0 ${t.stable}` },
-            { label: t.sensorMesh, value: isIdle ? `30/30 ${t.ok}` : isChaos ? `24/30 ${t.degraded}` : `30/30 ${t.ok}` },
+            { label: t.sensorMesh, value: isChaos ? `${degradedNodes}/${totalNodes} ${t.degraded}` : `${totalNodes}/${totalNodes} ${t.ok}` },
             { label: t.uptime, value: '99.97%' },
           ].map(item => (
             <div key={item.label} className="flex justify-between items-center">

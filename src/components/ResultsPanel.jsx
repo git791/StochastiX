@@ -35,7 +35,7 @@ export default function ResultsPanel({ systemState, logs, pricingState, pricingP
   // Pricing display
   const getPricingLabel = () => {
     switch (pricingState) {
-      case 'surge': return `${t.bypassRoute}: +${pricingPct}%`;
+      case 'surge': return `${t.congestedRoute}: +${pricingPct}%`;
       case 'discount': return `${t.bypassRoute}: −${Math.abs(pricingPct)}%`;
       default: return t.standardPricing;
     }

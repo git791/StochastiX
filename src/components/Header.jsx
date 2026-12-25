@@ -11,7 +11,7 @@ import { locales } from '../data/locales';
  *   delayPrevented: number (minutes)
  *   networkName: string
  */
-export default function Header({ systemState, stability, congestionLabel, delayPrevented, networkName, lang, setLang }) {
+export default function Header({ systemState, stability, congestionLabel, delayPrevented, networkName, nodeCount = 30, lang, setLang }) {
   const t = locales[lang];
   const isChaos = systemState === 'chaos';
   const isHealed = systemState === 'healed' || systemState === 'healing';
@@ -19,7 +19,7 @@ export default function Header({ systemState, stability, congestionLabel, delayP
   return (
     <header className="glass-panel-static px-6 py-4" id="header-main">
       {/* Top Row: Title + Active Network */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <Train className="w-5 h-5 text-cherry-700" strokeWidth={2.5} />
@@ -63,7 +63,7 @@ export default function Header({ systemState, stability, congestionLabel, delayP
       </div>
 
       {/* KPI Row */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* KPI 1: System Stability */}
         <div className={`kpi-block ${isChaos ? 'critical' : isHealed ? 'healed' : ''}`} id="kpi-stability">
           <div className="flex items-center gap-2 mb-2">
@@ -116,7 +116,7 @@ export default function Header({ systemState, stability, congestionLabel, delayP
               ? t.multiNodeProp
               : isHealed
                 ? t.nodesWithinTol
-                : t.meshHealthy}
+                : t.meshHealthy.replace('{count}', nodeCount)}
           </p>
         </div>
 

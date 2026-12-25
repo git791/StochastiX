@@ -101,11 +101,16 @@ export default function NetworkGraph({ selectedNetwork, systemState, lang }) {
   return (
     <div className="glass-panel p-4 h-full flex flex-col" id="network-graph">
       {/* Title Bar */}
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
           <h2 className="text-sm font-bold text-plum-800 uppercase tracking-widest">
             {t.networkTopology}
           </h2>
+          <p className="text-[11px] text-plum-700/50">
+            {t.selectedStationsNote
+              .replace('{shown}', visual.displayStations.length)
+              .replace('{total}', line.stations.length)}
+          </p>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-white/40">
@@ -113,7 +118,7 @@ export default function NetworkGraph({ selectedNetwork, systemState, lang }) {
             <span className="text-xs text-plum-700/60 font-medium">{t.stations}</span>
           </div>
           <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-white/40">
-            <span className="text-xs font-semibold text-plum-700">{line.length}</span>
+            <span className="text-xs font-semibold text-plum-700">{line.totalLengthKm}</span>
             <span className="text-xs text-plum-700/60 font-medium">km</span>
           </div>
           <div className="px-2 py-1 rounded bg-white/40">

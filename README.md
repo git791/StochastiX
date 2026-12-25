@@ -1,17 +1,33 @@
 # StochastiX 🌸 — Resilient Rail Simulation Engine
 
-StochastiX is an interactive, hyper-dense transit infrastructure dashboard that models delay propagation and real-time healing protocols in high-density railway networks. Set against a beautiful Cherry Blossom (Sakura) visual theme, it acts as both an educational tool and a simulation platform to demonstrate how transit networks survive and recover from systemic disruption.
+> **Watch a signal failure ripple through Tokyo or Mumbai rail, then recover it.**
 
-The simulation models two major world rail networks:
-1. **Tokyo Yamanote Line (JR East)**: A 30-station circular loop, modeling Tokyo's busiest transit artery.
-2. **Mumbai Suburban Railway (Western Line)**: A 15-station linear corridor, modeling Mumbai's high-capacity commuter line.
+**[Live Demo (GitHub Pages)](https://git791.github.io/StochastiX/)**
+
+> [!NOTE]
+> **Scripted Simulation:** StochastiX is a scripted, front-end simulation with preset stability, delay, and pricing figures designed to demonstrate cascading transit disruptions and recovery protocols—not a live backend ML model or real-time transit feed.
+
+![StochastiX Normal → Chaos → Recovered Demo](docs/demo-flow.gif)
+
+<details>
+<summary>Static Dashboard Screenshot (Normal State)</summary>
+
+![StochastiX Dashboard](docs/dashboard-normal.png)
+
+</details>
+
+StochastiX is an interactive transit infrastructure dashboard set against a Cherry Blossom (Sakura) visual theme. It demonstrates how transit networks respond to and recover from systemic disruption.
+
+The simulation models two major world rail networks (displaying selected key stations on the SVG topology map for visual clarity):
+1. **Tokyo Yamanote Line (JR East)**: A 30-station circular loop (12 key stations shown on map).
+2. **Mumbai Suburban Railway (Western Line)**: A 15-station linear corridor (11 key stations shown on map).
 
 ---
 
 ## 🚀 How to Get Started (For Beginners)
 
 ### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) installed on your computer.
+Make sure you have [Node.js](https://nodejs.org/) (**v20.19+ or v22.12+**) installed on your computer.
 
 ### Step 1: Install Dependencies
 Open your terminal inside the project folder (`StochastiX`) and run:
@@ -48,7 +64,7 @@ This compiles the code into optimized, static HTML/JS/CSS files inside the `dist
    - The affected junction station will blink red with a `⚠ SIGNAL FAILURE` warning.
    - Rail lines connecting to it will turn warning-orange, representing propagating delay backpressure.
    - System Stability will drop from **98.4%** to **41.2%**, and the congestion badge will blink **CRITICAL CASCADE**.
-   - Surge pricing (+15%) will activate on the route to discourage additional passenger load.
+   - Surge pricing (+15%) activates on the **congested route** to discourage additional passenger load.
    - Rapid-fire error and warning logs will flood the system feed.
 4. **Trigger Recovery**: The **Intervention Protocol** card in the left column will activate and pulse with a gold border. Click the gold **"Execute Hybrid Intervention"** button:
    - The system initiates recovery procedures.
@@ -110,4 +126,7 @@ Here are the transport and systems engineering concepts modeled in StochastiX:
 ## Team
 - Mohammed Ayaan Adil Ahmed
 - BiBi Sufiya Shariff
+
+## License
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
 

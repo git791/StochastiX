@@ -10,7 +10,7 @@ export const locales = {
     criticalCascade: "CRITICAL CASCADE",
     stabilized: "STABILIZED",
     mins: "Mins",
-    meshHealthy: "30-node sensor mesh healthy",
+    meshHealthy: "{count}-node sensor mesh healthy",
     multiNodeProp: "Multi-node propagation detected",
     nodesWithinTol: "All nodes within tolerance",
     cumulSinceStart: "Cumulative since session start",
@@ -44,6 +44,7 @@ export const locales = {
     sysLogFeed: "System Log Feed",
     entries: "entries",
     dynamicYieldValve: "Dynamic Yield Valve",
+    congestedRoute: "Congested Route",
     bypassRoute: "Bypass Route",
     standardPricing: "Standard Pricing Active",
     demandOverflow: "Demand overflow — surge pricing active",
@@ -58,6 +59,7 @@ export const locales = {
 
     // Network Graph
     networkTopology: "Network Topology",
+    selectedStationsNote: "Showing {shown} of {total} stations",
     stations: "stations",
     loop: "loop",
     linear: "linear",
@@ -82,7 +84,7 @@ export const locales = {
     criticalCascade: "致命的なカスケード",
     stabilized: "安定化",
     mins: "分",
-    meshHealthy: "30ノードセンサーメッシュ正常",
+    meshHealthy: "{count}ノードセンサーメッシュ正常",
     multiNodeProp: "マルチノード伝播を検出",
     nodesWithinTol: "全ノード許容範囲内",
     cumulSinceStart: "セッション開始からの累計",
@@ -116,6 +118,7 @@ export const locales = {
     sysLogFeed: "システムログフィード",
     entries: "エントリ",
     dynamicYieldValve: "動的イールドバルブ",
+    congestedRoute: "混雑ルート",
     bypassRoute: "バイパスルート",
     standardPricing: "標準料金適用中",
     demandOverflow: "需要オーバーフロー — サージプライシング適用中",
@@ -130,6 +133,7 @@ export const locales = {
 
     // Network Graph
     networkTopology: "ネットワークトポロジー",
+    selectedStationsNote: "{total}駅中{shown}駅を表示",
     stations: "駅",
     loop: "ループ",
     linear: "リニア",
