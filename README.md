@@ -67,17 +67,70 @@ This outputs the site into the `dist/` folder.
 
 ---
 
-## 🏗️ How It Is Built
+## 🏗️ What Approach & Why This Approach
 
-StochastiX is a single-page React app built with **Vite** and **Tailwind CSS**:
+### What Approach
+StochastiX uses a **scripted 4-state client-side state machine** (`idle` -> `chaos` -> `healing` -> `healed`) inside React:
+- **Static Network Specs**: Station coordinates, bypass curves, and bilingual (`en`/`ja`) log templates live in `src/data/trainData.js`.
+- **Custom SVG Topology**: `NetworkGraph.jsx` draws stations, track segments, and a dashed Bezier bypass route directly in SVG.
+- **Timed Transitions**: Clicking **Inject Systemic Chaos** or **Execute Hybrid Intervention** drives deterministic state changes, log streams, and KPI updates.
 
-- **`src/data/trainData.js`**: Holds station data, SVG map positions, and scripted log messages for both networks.
-- **`src/App.jsx`**: Runs the demo state machine (`idle` -> `chaos` -> `healing` -> `healed`) and timers.
-- **`src/components/Header.jsx`**: Shows the title, language toggle (EN/JP), active network, and top three KPI cards.
-- **`src/components/ControlPanel.jsx`**: Holds the network selector, chaos button, recovery button, and engine status.
-- **`src/components/NetworkGraph.jsx`**: Draws the SVG rail map, moving trains, bypass path, and failure/recovery overlays.
-- **`src/components/ResultsPanel.jsx`**: Shows the scrolling log feed, dynamic pricing card, and throughput metrics.
-- **`src/components/PetalAnimation.jsx`**: Renders falling cherry blossom petals using CSS animations.
+### Why This Approach
+- **Zero backend or API keys**: Everything runs in the browser, so the app can be hosted for free as a static site on GitHub Pages or Vercel.
+- **Crisp at any size**: A normalized `560x520` SVG map avoids heavy map-tile libraries and keeps loop and linear rail topologies readable on both desktop and mobile.
+- **Repeatable demos**: Preset stability, delay, and pricing values let anyone trigger and study a full disruption-to-recovery cycle in under 15 seconds.
+
+### Important Code Snippets
+
+**1. Chaos State Transition (`src/App.jsx`)**
+```js
+setSystemState('chaos');
+setStability(41.2);
+setCongestionLabel('CRITICAL CASCADE');
+setPricingState('surge');
+setPricingPct(15);
+```
+
+**2. Gradual Stability Recovery (`src/App.jsx`)**
+```js
+let currentStability = 41.2;
+const stabilityInterval = setInterval(() => {
+  currentStability += (94.7 - 41.2) / 15;
+  if (currentStability >= 94.7) {
+    currentStability = 94.7;
+    clearInterval(stabilityInterval);
+  }
+  setStability(currentStability);
+}, 200);
+```
+
+**3. SVG Bezier Bypass Route (`src/components/NetworkGraph.jsx`)**
+```js
+const bypassPath = useMemo(() => {
+  const bp = visual.bypassRoute;
+  const from = stationMap[bp.from];
+  const to = stationMap[bp.to];
+  if (!from || !to) return '';
+
+  if (bp.midpoints && bp.midpoints.length === 2) {
+    return `M ${from.x} ${from.y} C ${bp.midpoints[0].x} ${bp.midpoints[0].y}, ${bp.midpoints[1].x} ${bp.midpoints[1].y}, ${to.x} ${to.y}`;
+  }
+  return `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
+}, [visual, stationMap]);
+```
+
+**4. Dynamic Yield Valve Pricing (`src/components/ResultsPanel.jsx`)**
+```js
+const getPricingLabel = () => {
+  switch (pricingState) {
+    case 'surge': return `${t.congestedRoute}: +${pricingPct}%`;
+    case 'discount': return `${t.bypassRoute}: −${Math.abs(pricingPct)}%`;
+    default: return t.standardPricing;
+  }
+};
+```
+
+### Component Breakdown
 
 ---
 
